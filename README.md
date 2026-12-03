@@ -14,6 +14,26 @@ MiniMessage** (`<green>`, `<gradient:...>`, `<bold>`) — mix them freely. When
 [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) is
 installed, `%..%` placeholders inside announcements are resolved per recipient.
 
+Author: SamsSide. Licence: MIT.
+
+## Requirements
+
+- **Server:** Paper (or a Paper fork) for Minecraft 1.21.11. Built against `paper-api 1.21.11`,
+  `api-version: '1.21'`. Not Folia-compatible.
+- **Java:** 21 or newer.
+- **Optional:** PlaceholderAPI (soft dependency). Without it, `%..%` placeholders are left as
+  plain text.
+
+## Installation
+
+1. Download `CraftedAnnouncements-<version>.jar` from the
+   [Releases](https://github.com/SamsSide/CraftedAnnouncements/releases) page.
+2. Put it in your server's `plugins/` folder.
+3. Restart the server. `config.yml`, `messages.yml` and `announcements.yml` are created in
+   `plugins/CraftedAnnouncements/`.
+4. Edit `announcements.yml` (the bundled examples, including the `discord.gg/yourserver` line,
+   are placeholders to replace), then run `/craftedannouncements reload`.
+
 ---
 
 ## Commands
@@ -297,10 +317,17 @@ interval later.
 
 ---
 
-## Building
+## Building from source
+
+Needs JDK 21 or newer and Maven.
 
 ```
-mvn clean package
+mvn -B package
 ```
 
-The jar is written to `target/CraftedAnnouncements-1.0.0.jar`. Requires Java 21.
+The jar is written to `target/CraftedAnnouncements-<version>.jar`. PlaceholderAPI is a `provided`
+dependency and is not bundled.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
